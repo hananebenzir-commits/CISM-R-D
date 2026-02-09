@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CISM R&D - Nos Laboratoires | Infrastructure Scientifique de Pointe</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+
+        /* ========================================
+           VARIABLES & RESET
+           ======================================== */
+        :root {
+            /* Colors - Professional Palette */
+            --primary: #1E4D8B;
+            --primary-dark: #153963;
+            --primary-light: #2A5FA8;
+            --secondary: #C55A11;
+            --accent: #70AD47;
+            --accent-teal: #00B4A8;
+            --gold: #D4AF37;
+            
+            /* Neutral Colors */
+            --white: #FFFFFF;
+            --black: #0A0E27;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #1E4D8B 0%, #2A5FA8 100%);
+            --gradient-secondary: linear-gradient(135deg, #C55A11 0%, #E67330 100%);
+            --gradient-accent: linear-gradient(135deg, #70AD47 0%, #8BC34A 100%);
+            --gradient-teal: linear-gradient(135deg, #00B4A8 0%, #00D4C8 100%);
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.15);
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 0.75rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --space-4xl: 6rem;
+            
+            /* Typography */
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: var(--gray-50);
+            overflow-x: hidden;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+        
+        /* ========================================
+           HEADER & NAVIGATION
+           ======================================== */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-top {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: var(--space-sm) 0;
+        }
+        
+        .header-top-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: var(--space-xl);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+        
+        .navbar {
+            padding: var(--space-lg) 0;
+        }
+        
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: var(--font-heading);
+        }
+        
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+        
+        .logo-subtext {
+            font-size: 0.875rem;
+            color: var(--secondary);
+            font-weight: 700;
+            letter-spacing: 3px;
+            display: block;
+            margin-top: -8px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: var(--space-2xl);
+            align-items: center;
+        }
+        
+        .nav-menu > li > a {
+            font-weight: 600;
+            color: var(--gray-700);
+            position: relative;
+            padding: var(--space-sm) 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-menu > li > a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu > li > a:hover::after,
+        .nav-menu > li > a.active::after {
+            width: 100%;
+        }
+        
+        .nav-menu > li > a:hover,
+        .nav-menu > li > a.active {
+            color: var(--primary);
+        }
+        
+        /* ========================================
+           PAGE HERO
+           ======================================== */
+        .page-hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(30, 77, 139, 0.95), rgba(197, 90, 17, 0.9)),
+                        url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=1920&h=600&fit=crop') center/cover;
+            padding: var(--space-4xl) 0;
+            color: var(--white);
+            text-align: center;
+            margin-top: 0;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-xl);
+            font-size: 0.875rem;
+        }
+        
+        .breadcrumb a {
+            color: var(--white);
+            opacity: 0.9;
+            transition: all 0.3s ease;
+        }
+        
+        .breadcrumb a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+        
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-family: var(--font-heading);
+            margin-bottom: var(--space-lg);
+            letter-spacing: -1px;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .page-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s 0.2s ease backwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ========================================
+           TAB NAVIGATION
+           ======================================== */
+        .tab-navigation {
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+            padding: 0;
+        }
+        
+        .tab-nav-container {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        
+        .tab-nav-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .tab-button {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-lg) var(--space-2xl);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--gray-600);
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .tab-button i {
+            font-size: 1.2rem;
+        }
+        
+        .tab-button:hover {
+            color: var(--primary);
+            background: var(--gray-50);
+        }
+        
+        .tab-button.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: linear-gradient(to bottom, var(--gray-50), transparent);
+        }
+        
+        /* ========================================
+           TAB CONTENT
+           ======================================== */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section {
+            padding: var(--space-4xl) 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .section-badge {
+            display: inline-block;
+            padding: var(--space-xs) var(--space-lg);
+            background: var(--gradient-primary);
+            color: var(--white);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: var(--font-heading);
+            color: var(--gray-900);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .section-description {
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        /* ========================================
+           STATS CARDS
+           ======================================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-xl);
+            margin-top: var(--space-3xl);
+        }
+        
+        .stat-card {
+            background: var(--white);
+            padding: var(--space-2xl);
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .stat-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--space-lg);
+            background: var(--gradient-primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .stat-icon i {
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: var(--font-heading);
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--gray-600);
+            font-weight: 600;
+        }
+        
+        /* ========================================
+           LABORATORY CARDS
+           ======================================== */
+        .lab-grid {
+            display: grid;
+            gap: var(--space-3xl);
+        }
+        
+        .lab-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.4s ease;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .lab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .lab-header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: var(--space-2xl);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xl);
+        }
+        
+        .lab-number {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            font-family: var(--font-heading);
+            flex-shrink: 0;
+        }
+        
+        .lab-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .lab-icon i {
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+        
+        .lab-title-group {
+            flex: 1;
+        }
+        
+        .lab-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .lab-tagline {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+        
+        .lab-content {
+            padding: var(--space-2xl);
+        }
+        
+        .lab-intro {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+        
+        .lab-image {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 300px;
+        }
+        
+        .lab-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .lab-card:hover .lab-image img {
+            transform: scale(1.1);
+        }
+        
+        .lab-badge {
+            position: absolute;
+            bottom: var(--space-lg);
+            right: var(--space-lg);
+            background: var(--gradient-accent);
+            color: var(--white);
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .lab-description {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+        
+        .lab-description h4 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--space-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .lab-description h4 i {
+            color: var(--primary);
+        }
+        
+        .lab-description p {
+            color: var(--gray-700);
+            line-height: 1.7;
+        }
+        
+        .equipment-highlight {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+        
+        .equipment-item-mini {
+            padding: var(--space-md);
+            background: var(--gray-50);
+            border-radius: 12px;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .equipment-item-mini strong {
+            color: var(--primary);
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .equipment-item-mini span {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        
+        /* Expand Button */
+        .expand-btn {
+            width: 100%;
+            padding: var(--space-lg);
+            background: var(--gradient-primary);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            transition: all 0.3s ease;
+            margin-top: var(--space-xl);
+        }
+        
+        .expand-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .expand-btn i {
+            transition: transform 0.3s ease;
+        }
+        
+        .expand-btn.active i {
+            transform: rotate(180deg);
+        }
+        
+        /* Expandable Content */
+        .lab-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .lab-details.active {
+            max-height: 5000px;
+        }
+        
+        .lab-details-inner {
+            padding-top: var(--space-2xl);
+            border-top: 2px solid var(--gray-200);
+            margin-top: var(--space-xl);
+        }
+        
+        /* Category Tabs within Lab */
+        .lab-category-tabs {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-2xl);
+            border-bottom: 2px solid var(--gray-200);
+            overflow-x: auto;
+        }
+        
+        .lab-category-tab {
+            padding: var(--space-md) var(--space-lg);
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--gray-600);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .lab-category-tab:hover {
+            color: var(--primary);
+        }
+        
+        .lab-category-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .lab-category-content {
+            display: none;
+        }
+        
+        .lab-category-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        /* Equipment Table */
+        .equipment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: var(--space-2xl);
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .equipment-table thead {
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+        
+        .equipment-table th {
+            padding: var(--space-lg);
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .equipment-table td {
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .equipment-table tbody tr:hover {
+            background: var(--gray-50);
+        }
+        
+        .equipment-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Analysis Table */
+        .analysis-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: var(--space-2xl);
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .analysis-table thead {
+            background: var(--gradient-accent);
+            color: var(--white);
+        }
+        
+        .analysis-table th {
+            padding: var(--space-lg);
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .analysis-table td {
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .analysis-table tbody tr:hover {
+            background: var(--gray-50);
+        }
+        
+        .analysis-emoji {
+            font-size: 1.5rem;
+            margin-right: var(--space-sm);
+        }
+        
+        /* Application Tags */
+        .application-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-top: var(--space-lg);
+        }
+        
+        .tag {
+            padding: var(--space-xs) var(--space-md);
+            background: var(--gradient-primary);
+            color: var(--white);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        /* ========================================
+           WHY CHOOSE SECTION
+           ======================================== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-2xl);
+        }
+        
+        .why-card {
+            background: var(--white);
+            padding: var(--space-2xl);
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .why-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .why-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--space-lg);
+            background: var(--gradient-accent);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .why-icon i {
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+        
+        .why-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--space-md);
+        }
+        
+        .why-card p {
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+        
+        /* ========================================
+           PARTNERS CAROUSEL
+           ======================================== */
+        .partners-section {
+            background: var(--white);
+            padding: var(--space-4xl) 0;
+            overflow: hidden;
+        }
+        
+        .partners-carousel {
+            position: relative;
+            overflow: hidden;
+            padding: var(--space-2xl) 0;
+        }
+        
+        .partners-track {
+            display: flex;
+            gap: var(--space-3xl);
+            animation: scroll 40s linear infinite;
+        }
+        
+        .partners-track:hover {
+            animation-play-state: paused;
+        }
+        
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        .partner-logo {
+            flex: 0 0 auto;
+            width: 200px;
+            height: 120px;
+            background: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border: 2px solid var(--gray-200);
+        }
+        
+        .partner-logo:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+        
+        .partner-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .partner-logo:hover img {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        
+        /* ========================================
+           FOOTER
+           ======================================== */
+        .footer {
+            background: var(--gray-900);
+            color: var(--white);
+        }
+        
+        .footer-main {
+            padding: var(--space-4xl) 0 var(--space-3xl);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-3xl);
+        }
+        
+        .footer-col h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .footer-description {
+            color: var(--gray-400);
+            line-height: 1.7;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+        
+        .footer-links a {
+            color: var(--gray-400);
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: var(--space-xs);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid var(--gray-800);
+            padding: var(--space-xl) 0;
+            text-align: center;
+            color: var(--gray-400);
+        }
+        
+        /* ========================================
+           SCROLL TO TOP
+           ======================================== */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-xl);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* ========================================
+           RESPONSIVE
+           ======================================== */
+        @media (max-width: 1200px) {
+            .stats-grid,
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .stats-grid,
+            .why-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .lab-intro {
+                grid-template-columns: 1fr;
+            }
+            
+            .equipment-highlight {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab-button span {
+                display: none;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                gap: var(--space-md);
+            }
+            
+            .equipment-table,
+            .analysis-table {
+                font-size: 0.875rem;
+            }
+            
+            .equipment-table th,
+            .equipment-table td,
+            .analysis-table th,
+            .analysis-table td {
+                padding: var(--space-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header-->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="contact-info">
+                        <a href="tel:+212XXXXXXXXX" class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+212 (0)X XX XX XX XX</span>
+                        </a>
+                        <a href="/cdn-cgi/l/email-protection#4c2f2322382d2f380c2f253f2162212d" class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span><span class="__cf_email__" data-cfemail="472428293326243307242e342a692a26">[email&#160;protected]</span></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo">
+                        <a href="index.html">
+                            <span class="logo-text">CISM</span>
+                            <span class="logo-subtext">R&D</span>
+                        </a>
+                    </div>
+                    
+                    <ul class="nav-menu">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#laboratoires" class="active">Laboratoires</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+ <!-- Header 
+    <header class="header" id="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="contact-info">
+                        <a href="tel:+212XXXXXXXXX" class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+212 (0)X XX XX XX XX</span>
+                        </a>
+                        <a href="mailto:contact@cism.ma" class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>contact@cism.ma</span>
+                        </a>
+                    </div>
+                    <div class="header-actions">
+                        <div class="language-selector">
+                            <button class="lang-btn active" data-lang="fr">FR</button>
+                            <button class="lang-btn" data-lang="en">EN</button>
+                            <button class="lang-btn" data-lang="ar">AR</button>
+                        </div>
+                        <a href="#" class="client-space">
+                            <i class="fas fa-user"></i>
+                            Espace Client
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo">
+                        <a href="index.html">
+                            <span class="logo-text">CISM</span>
+                            <span class="logo-subtext">R&D</span>
+                        </a>
+                    </div>
+                    
+                    <button class="menu-toggle" aria-label="Toggle menu" id="menuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html" class="active">Accueil</a></li>
+                        <li class="has-submenu">
+                            <a href="#plateforme">La Plateforme</a>
+                            <ul class="submenu">
+                                <li><a href="#presentation">Présentation</a></li>
+                                <li><a href="#mission">Notre Mission</a></li>
+                                <li><a href="#valeurs">Nos Valeurs</a></li>
+                                <li><a href="#equipe">Équipe</a></li>
+                                <li><a href="#accreditations">Accréditations</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#services">Nos Services</a>
+                            <ul class="submenu">
+                                <li><a href="#analyses">Analyses Scientifiques</a></li>
+                                <li><a href="#prototypage">Prototypage</a></li>
+                                <li><a href="#controle">Contrôle Qualité</a></li>
+                                <li><a href="#conseil">Expertise & Conseil</a></li>
+                                <li><a href="#formation">Formation</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
+                           <a href="ALT.html">Laboratoires</a>
+                            <ul class="submenu">
+                                <li><a href="#presentation">Identification et Analyse des Entités Naturelles</a></li>
+                                <li><a href="#mission">Analyse des Résidus</a></li>
+                                <li><a href="#valeurs">Biotechnologie et Santé</a></li>
+                                <li><a href="#equipe">Changemets Climatiques et développement Durable</a></li>
+                                <li><a href="#accreditations">Industrie et fabrication numérique (Salle 3D)</a></li>
+                                <li><a href="#valeurs">Eaux , Energie et énergies Renouvelables</li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#secteurs">Secteurs</a>
+                            <ul class="submenu">
+                                <li><a href="#greentech">GreenTech</a></li>
+                                <li><a href="#healthtech">HealthTech</a></li>
+                                <li><a href="#industrie">Industrie</a></li>
+                                <li><a href="#agroalimentaire">Agroalimentaire</a></li>
+                                <li><a href="#energie">Énergie</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#qualite">Ressources </a>
+                             <ul class="submenu">
+                                <li><a href="#greentech">Blog</a></li>
+                                <li><a href="#healthtech">Actualité</a></li>
+                                <li><a href="#industrie">Webinaires </a></li>
+                                <li><a href="#agroalimentaire">FAQ</a></li>
+                                <li><a href="#energie">Guides prélévement</a></li>
+                                  <li><a href="#energie">Documentations techniques </a></li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#contact">Projets </a>
+                             <ul class="submenu">
+                                <li><a href="#greentech">Projets R&D  </a></li>
+                                <li><a href="#healthtech">Publications  </a></li>
+                                <li><a href="#healthtech">Cas clients  </a></li>
+                                <li><a href="#healthtech">Partenariats académiques </a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <a href="#devis" class="btn-cta">
+                        <i class="fas fa-file-alt"></i>
+                        Demander un Devis
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header-->
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html"><i class="fas fa-home"></i> Accueil</a>
+                <span>/</span>
+                <span>Nos Laboratoires</span>
+            </nav>
+            <h1 class="page-title">Réseau des Laboratoires CISM R&D</h1>
+            <p class="page-subtitle">
+                Infrastructure scientifique de pointe • 6 Laboratoires spécialisés • 89 Équipements • Accréditation ISO 17025
+            </p>
+        </div>
+    </section>
+
+    <!-- Tab Navigation -->
+    <section class="tab-navigation">
+        <div class="tab-nav-container">
+            <button class="tab-button active" onclick="switchTab('laboratoires')">
+                <i class="fas fa-flask"></i>
+                <span>Laboratoires</span>
+            </button>
+            <button class="tab-button" onclick="switchTab('equipements')">
+                <i class="fas fa-microscope"></i>
+                <span>Équipements</span>
+            </button>
+            <button class="tab-button" onclick="switchTab('prestations')">
+                <i class="fas fa-chart-line"></i>
+                <span>Prestations</span>
+            </button>
+            <button class="tab-button" onclick="switchTab('accreditations')">
+                <i class="fas fa-certificate"></i>
+                <span>Accréditations</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Tab Content: Laboratoires -->
+    <div class="tab-content active" id="laboratoires">
+        <section class="section">
+            <div class="container">
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <span class="stat-number" data-count="6">0</span>
+                        <p class="stat-label">Laboratoires Spécialisés</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <span class="stat-number" data-count="89">0</span>
+                        <p class="stat-label">Équipements Scientifiques</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <span class="stat-number" data-count="10000">0</span>
+                        <span class="stat-label">Analyses / an</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <span class="stat-number">ISO</span>
+                        <p class="stat-label">17025 Accrédité</p>
+                    </div>
+                </div>
+
+                <!-- Laboratory Cards -->
+                <div class="lab-grid" style="margin-top: 4rem;">
+                    <!-- Lab 1 -->
+                    <div class="lab-card">
+                        <div class="lab-header">
+                            <div class="lab-number">01</div>
+                            <div class="lab-icon">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                            <div class="lab-title-group">
+                                <h3 class="lab-title">Identification et Analyse des Entités Naturelles</h3>
+                                <p class="lab-tagline">Technologies analytiques avancées pour la caractérisation fine</p>
+                            </div>
+                        </div>
+                        
+                        <div class="lab-content">
+                            <div class="lab-intro">
+                                <div class="lab-image">
+                                    <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=800&h=600&fit=crop" alt="Laboratoire 1">
+                                    <div class="lab-badge">
+                                        <i class="fas fa-cog"></i>
+                                        <span>15 Équipements</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="lab-description">
+                                    <div>
+                                        <h4><i class="fas fa-info-circle"></i> Description</h4>
+                                        <p>Ce laboratoire est spécialisé dans l'identification et la quantification des composés chimiques, métaux et substances organiques dans divers échantillons environnementaux, alimentaires et industriels.</p>
+                                    </div>
+                                    
+                                    <div class="equipment-highlight">
+                                        <div class="equipment-item-mini">
+                                            <strong>ICP-MS</strong>
+                                            <span>Spectrométrie de masse à plasma inductif</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>GC-MS</strong>
+                                            <span>Chromatographie gazeuse</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>IC</strong>
+                                            <span>Chromatographie ionique</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>Fluorimètre</strong>
+                                            <span>Mesures multi-paramètres</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="expand-btn" onclick="toggleLabDetails(this)">
+                                <span>En savoir plus</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            
+                            <div class="lab-details">
+                                <div class="lab-details-inner">
+                                    <div class="lab-category-tabs">
+                                        <button class="lab-category-tab active" data-category="equipements-1">Équipements</button>
+                                        <button class="lab-category-tab" data-category="applications-1">Applications</button>
+                                    </div>
+                                    
+                                    <div class="lab-category-content active" id="equipements-1">
+                                        <table class="equipment-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Équipement</th>
+                                                    <th>Prestation / Application</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>ICP-MS</strong><br>(Analytik Jena PlasmaQuant MS)</td>
+                                                    <td>Mesure la concentration d'éléments métalliques et certains non-métaux dans des échantillons (eau, sol, aliment, etc.)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Chromatographie Gazeuse</strong><br>(Shimadzu Nexis GC 2030, Agilent GC FID-HS 8890)</td>
+                                                    <td>Sépare, identifie et quantifie les composés volatils (solvants, huiles essentielles, pesticides, etc.)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Chromatographie Ionique</strong><br>(Metrohm 930 Compact IC Flex)</td>
+                                                    <td>Détermination d'anions ou cations avec suppression séquentielle et détection de conductivité</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Fluorimètre</strong><br>(Trilogy)</td>
+                                                    <td>Mesures de fluorescence, d'absorbance ou de turbidité</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="lab-category-content" id="applications-1">
+                                        <div class="application-tags">
+                                            <span class="tag">Analyses Environnementales</span>
+                                            <span class="tag">Contrôle Alimentaire</span>
+                                            <span class="tag">Métaux Lourds</span>
+                                            <span class="tag">Pesticides</span>
+                                            <span class="tag">Composés Volatils</span>
+                                            <span class="tag">Huiles Essentielles</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lab 2 -->
+                    <div class="lab-card">
+                        <div class="lab-header" style="background: var(--gradient-secondary);">
+                            <div class="lab-number">02</div>
+                            <div class="lab-icon">
+                                <i class="fas fa-atom"></i>
+                            </div>
+                            <div class="lab-title-group">
+                                <h3 class="lab-title">Analyse des Résidus</h3>
+                                <p class="lab-tagline">Détection et quantification de contaminants avec haute sensibilité</p>
+                            </div>
+                        </div>
+                        
+                        <div class="lab-content">
+                            <div class="lab-intro">
+                                <div class="lab-image">
+                                    <img src="images/H.jpg" alt="Laboratoire 2">
+                                    <div class="lab-badge">
+                                        <i class="fas fa-cog"></i>
+                                        <span>18 Équipements</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="lab-description">
+                                    <div>
+                                        <h4><i class="fas fa-info-circle"></i> Description</h4>
+                                        <p>Laboratoire dédié à la détection et à la quantification des résidus chimiques, métaux lourds, polluants organiques et composés pharmaceutiques dans diverses matrices.</p>
+                                    </div>
+                                    
+                                    <div class="equipment-highlight">
+                                        <div class="equipment-item-mini">
+                                            <strong>HPLC-MS</strong>
+                                            <span>Chromatographie liquide haute performance</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>UV-Vis</strong>
+                                            <span>Spectrophotométrie</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>FTIR</strong>
+                                            <span>Spectroscopie infrarouge</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>ATD/ATG</strong>
+                                            <span>Analyse thermique</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="expand-btn" onclick="toggleLabDetails(this)">
+                                <span>En savoir plus</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            
+                            <div class="lab-details">
+                                <div class="lab-details-inner">
+                                    <div class="lab-category-tabs">
+                                        <button class="lab-category-tab active" data-category="equipements-2">Équipements</button>
+                                        <button class="lab-category-tab" data-category="analyses-2">Analyses</button>
+                                    </div>
+                                    
+                                    <div class="lab-category-content active" id="equipements-2">
+                                        <table class="equipment-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Équipement</th>
+                                                    <th>Prestation / Application</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><strong>HPLC-MS</strong><br>(Thermo Scientific Dionex Ultimate 3000 ISQ EM)</td>
+                                                    <td>Sépare, identifie et quantifie des composés dissous (médicaments, protéines, polluants)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>Spectrophotomètre UV-Vis</strong><br>(Agilent Cary 60)</td>
+                                                    <td>Mesure l'absorbance pour quantifier les composés organiques et solutions riches en métaux</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>FTIR</strong><br>(Thermo Scientific Nicolet iS5)</td>
+                                                    <td>Identifie les molécules présentes dans un échantillon solide, liquide ou gazeux</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><strong>ATD/ATG</strong><br>(TA SDT 650)</td>
+                                                    <td>Mesure la chaleur absorbée/libérée lors de transitions thermiques</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="lab-category-content" id="analyses-2">
+                                        <table class="analysis-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Contaminant</th>
+                                                    <th>Détails Techniques</th>
+                                                    <th>Méthode</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><span class="analysis-emoji">🌾</span> <strong>Pesticides Multi-résidus</strong></td>
+                                                    <td>500+ molécules détectables | LMR : 0,01 mg/kg (10 ppb) | Matrices : Fruits, Légumes, Céréales, Sols, Eaux</td>
+                                                    <td>QuEChERS GC-MS/MS</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><span class="analysis-emoji">⚗️</span> <strong>Métaux Lourds</strong></td>
+                                                    <td>26 éléments | Pb, Cd, Hg, As, Cr, Ni, Sb | Fe, Cu, Zn, Ca, Mg, Se, Mn | Détection : jusqu'à 0,01 ppb</td>
+                                                    <td>ICP-MS</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><span class="analysis-emoji">🍄</span> <strong>Mycotoxines</strong></td>
+                                                    <td>Aflatoxines, Ochratoxine A, Déoxynivalénol, Zéaralénone, Fumonisines, Patuline</td>
+                                                    <td>HPLC-FLD LC-MS/MS</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><span class="analysis-emoji">🥜</span> <strong>Allergènes</strong></td>
+                                                    <td>14 allergènes majeurs réglementaires (UE) | Gluten, Lait, Œuf, Soja, Fruits à coque | Seuil : 1-10 ppm</td>
+                                                    <td>ELISA PCR</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lab 3 -->
+                    <div class="lab-card">
+                        <div class="lab-header" style="background: var(--gradient-accent);">
+                            <div class="lab-number">03</div>
+                            <div class="lab-icon">
+                                <i class="fas fa-dna"></i>
+                            </div>
+                            <div class="lab-title-group">
+                                <h3 class="lab-title">Biotechnologie et Santé</h3>
+                                <p class="lab-tagline">Études cellulaires, métaboliques et produits de santé</p>
+                            </div>
+                        </div>
+                        
+                        <div class="lab-content">
+                            <div class="lab-intro">
+                                <div class="lab-image">
+                                    <img src="https://images.unsplash.com/photo-1578496480157-697fc14d2e55?w=800&h=600&fit=crop" alt="Laboratoire 3">
+                                    <div class="lab-badge">
+                                        <i class="fas fa-cog"></i>
+                                        <span>16 Équipements</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="lab-description">
+                                    <div>
+                                        <h4><i class="fas fa-info-circle"></i> Description</h4>
+                                        <p>Laboratoire équipé pour les analyses biomédicales, études cellulaires, métabolisme, formulation nutraceutique et développements pharmaceutiques.</p>
+                                    </div>
+                                    
+                                    <div class="equipment-highlight">
+                                        <div class="equipment-item-mini">
+                                            <strong>Seahorse XFe24</strong>
+                                            <span>Métabolisme cellulaire en temps réel</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>Lecteur Plaques</strong>
+                                            <span>Multimode BioTek</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>Micro-ondes</strong>
+                                            <span>Extraction et minéralisation</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>Congélateur -80°C</strong>
+                                            <span>Conservation longue durée</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="expand-btn" onclick="toggleLabDetails(this)">
+                                <span>En savoir plus</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            
+                            <div class="lab-details">
+                                <div class="lab-details-inner">
+                                    <table class="equipment-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Équipement</th>
+                                                <th>Prestation / Application</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Seahorse XFe24</strong><br>(Agilent)</td>
+                                                <td>Mesure en temps réel du métabolisme des cellules vivantes (respiration et glycolyse)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Lecteur de Plaques</strong><br>(BioTek Agilent)</td>
+                                                <td>Mesure d'absorbance, fluorescence dans des plaques à puits multiples</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Système Micro-ondes</strong><br>(Multiwave 5000 Anton Paar)</td>
+                                                <td>Digestion complète d'échantillons solides/liquides en solution minérale homogène</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Congélateur -80°C</strong><br>(KW)</td>
+                                                <td>Conservation à très basse température d'ADN, protéines ou cellules</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lab 4 -->
+                    <div class="lab-card">
+                        <div class="lab-header" style="background: var(--gradient-teal);">
+                            <div class="lab-number">04</div>
+                            <div class="lab-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="lab-title-group">
+                                <h3 class="lab-title">Changement Climatique & Développement Durable</h3>
+                                <p class="lab-tagline">Analyses environnementales et qualité des milieux naturels</p>
+                            </div>
+                        </div>
+                        
+                        <div class="lab-content">
+                            <div class="lab-intro">
+                                <div class="lab-image">
+                                    <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800&h=600&fit=crop" alt="Laboratoire 4">
+                                    <div class="lab-badge">
+                                        <i class="fas fa-cog"></i>
+                                        <span>10 Équipements</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="lab-description">
+                                    <div>
+                                        <h4><i class="fas fa-info-circle"></i> Description</h4>
+                                        <p>Laboratoire spécialisé dans l'analyse environnementale, l'étude des isotopes de l'eau, la caractérisation de particules et le contrôle qualité des eaux.</p>
+                                    </div>
+                                    
+                                    <div class="equipment-highlight">
+                                        <div class="equipment-item-mini">
+                                            <strong>Analyseur Isotopique</strong>
+                                            <span>Picarro L2130-i</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>Granulomètre</strong>
+                                            <span>Diffraction laser</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>XRF</strong>
+                                            <span>Fluorescence X</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>Système DBO</strong>
+                                            <span>Qualité des eaux</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="expand-btn" onclick="toggleLabDetails(this)">
+                                <span>En savoir plus</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            
+                            <div class="lab-details">
+                                <div class="lab-details-inner">
+                                    <table class="equipment-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Équipement</th>
+                                                <th>Prestation / Application</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Analyseur Isotopique</strong><br>(Picarro L2130-i)</td>
+                                                <td>Mesure précise des isotopes de l'eau (oxygène-18, deutérium)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Granulomètre Laser</strong><br>(SYNC)</td>
+                                                <td>Mesure de la taille des particules par diffraction de lumière laser</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>XRF</strong><br>(Rigaku NEX DE)</td>
+                                                <td>Détermination de la composition élémentaire d'échantillons</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Système DBO</strong><br>(Velp Scientifica)</td>
+                                                <td>Détermination de la demande biochimique en oxygène</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lab 5 -->
+                    <div class="lab-card">
+                        <div class="lab-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <div class="lab-number">05</div>
+                            <div class="lab-icon">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <div class="lab-title-group">
+                                <h3 class="lab-title">Industrie et Fabrication Numérique</h3>
+                                <p class="lab-tagline">Prototypage, usinage CNC et impression 3D</p>
+                            </div>
+                        </div>
+                        
+                        <div class="lab-content">
+                            <div class="lab-intro">
+                                <div class="lab-image">
+                                    <img src="images/k.jpg" alt="Laboratoire 5">
+                                    <div class="lab-badge">
+                                        <i class="fas fa-cog"></i>
+                                        <span>12 Équipements</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="lab-description">
+                                    <div>
+                                        <h4><i class="fas fa-info-circle"></i> Description</h4>
+                                        <p>Atelier de prototypage et fabrication numérique équipé pour l'usinage de précision, le contrôle qualité et la fabrication additive.</p>
+                                    </div>
+                                    
+                                    <div class="equipment-highlight">
+                                        <div class="equipment-item-mini">
+                                            <strong>Fraiseuse CNC</strong>
+                                            <span>Haas Mini Mill</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>Imprimante 3D</strong>
+                                            <span>Markforged Mark Two</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>Scanner 3D</strong>
+                                            <span>Shining 3D</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>Rugosimètre</strong>
+                                            <span>Marsurf PS10</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="expand-btn" onclick="toggleLabDetails(this)">
+                                <span>En savoir plus</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            
+                            <div class="lab-details">
+                                <div class="lab-details-inner">
+                                    <table class="equipment-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Équipement</th>
+                                                <th>Prestation / Application</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Fraiseuse CNC</strong><br>(Haas Mini Mill)</td>
+                                                <td>Usinage précis de pièces par enlèvement de matière avec fraise rotative</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Imprimante 3D Renforcée</strong><br>(Mark Two Markforged)</td>
+                                                <td>Impression de pièces très solides avec fibres continues (carbone, verre, Kevlar)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Scanner 3D</strong><br>(Shining 3D)</td>
+                                                <td>Capture d'objets physiques en modèle numérique 3D pour métrologie</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Appareil de Rugosité</strong><br>(Marsurf PS10)</td>
+                                                <td>Mesure précise de la texture et rugosité de surfaces</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lab 6 -->
+                    <div class="lab-card">
+                        <div class="lab-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <div class="lab-number">06</div>
+                            <div class="lab-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="lab-title-group">
+                                <h3 class="lab-title">Eaux, Énergie & Énergies Renouvelables</h3>
+                                <p class="lab-tagline">Analyse qualité eau et solutions énergétiques durables</p>
+                            </div>
+                        </div>
+                        
+                        <div class="lab-content">
+                            <div class="lab-intro">
+                                <div class="lab-image">
+                                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&h=600&fit=crop" alt="Laboratoire 6">
+                                    <div class="lab-badge">
+                                        <i class="fas fa-cog"></i>
+                                        <span>5 Équipements</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="lab-description">
+                                    <div>
+                                        <h4><i class="fas fa-info-circle"></i> Description</h4>
+                                        <p>Laboratoire dédié à l'analyse des eaux, l'optimisation des systèmes énergétiques et le développement de solutions renouvelables.</p>
+                                    </div>
+                                    
+                                    <div class="equipment-highlight">
+                                        <div class="equipment-item-mini">
+                                            <strong>pH-mètre</strong>
+                                            <span>Adwa AD1000</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>Étuve Universelle</strong>
+                                            <span>Memmert</span>
+                                        </div>
+                                        <div class="equipment-item-mini">
+                                            <strong>Découpe Laser</strong>
+                                            <span>Prototypage énergétique</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="expand-btn" onclick="toggleLabDetails(this)">
+                                <span>En savoir plus</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            
+                            <div class="lab-details">
+                                <div class="lab-details-inner">
+                                    <table class="equipment-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Équipement</th>
+                                                <th>Prestation / Application</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>pH-mètre</strong><br>(Adwa AD1000)</td>
+                                                <td>Mesure précise du pH dans les échantillons d'eau</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Étuve Universelle</strong><br>(Memmert)</td>
+                                                <td>Séchage, chauffage ou stérilisation d'échantillons et matériel</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Découpe Laser</strong></td>
+                                                <td>Coupe ou gravure de divers matériaux pour prototypes énergétiques</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Section -->
+        <section class="section" style="background: var(--white);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Nos garanties</span>
+                    <h2 class="section-title">Pourquoi Choisir CISM R&D ?</h2>
+                </div>
+
+                <div class="why-grid">
+                    <div class="why-card">
+                        <div class="why-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3>Accréditation ISO 17025</h3>
+                        <p>Reconnaissance internationale de notre compétence technique</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <h3>Équipements de Pointe</h3>
+                        <p>89 instruments scientifiques de dernière génération</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3>Expertise Multidisciplinaire</h3>
+                        <p>Ingénieurs et chercheurs diplômés dans leurs domaines</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3>Traçabilité Complète</h3>
+                        <p>Résultats traçables au Système International d'unités</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Approche Personnalisée</h3>
+                        <p>Solutions adaptées à vos besoins spécifiques</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Innovation Durable</h3>
+                        <p>Engagement pour le développement durable</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Tab Content: Équipements -->
+    <div class="tab-content" id="equipements">
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Technologies de pointe</span>
+                    <h2 class="section-title">Nos 89 Équipements Scientifiques</h2>
+                    <p class="section-description">
+                        Un parc instrumental moderne couvrant l'ensemble des techniques d'analyse scientifique
+                    </p>
+                </div>
+
+                <!-- Equipment Filter by Lab -->
+                <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem;">
+                    <button class="equip-filter-btn active" onclick="filterEquipmentByLab('all')" style="padding: 0.75rem 1.5rem; background: var(--gradient-primary); color: var(--white); border: 2px solid transparent; border-radius: 50px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-th"></i> Tous les équipements
+                    </button>
+                    <button class="equip-filter-btn" onclick="filterEquipmentByLab('lab1')" style="padding: 0.75rem 1.5rem; background: var(--white); color: var(--gray-700); border: 2px solid var(--gray-300); border-radius: 50px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-vial"></i> Labo 1
+                    </button>
+                    <button class="equip-filter-btn" onclick="filterEquipmentByLab('lab2')" style="padding: 0.75rem 1.5rem; background: var(--white); color: var(--gray-700); border: 2px solid var(--gray-300); border-radius: 50px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-atom"></i> Labo 2
+                    </button>
+                    <button class="equip-filter-btn" onclick="filterEquipmentByLab('lab3')" style="padding: 0.75rem 1.5rem; background: var(--white); color: var(--gray-700); border: 2px solid var(--gray-300); border-radius: 50px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-dna"></i> Labo 3
+                    </button>
+                    <button class="equip-filter-btn" onclick="filterEquipmentByLab('lab4')" style="padding: 0.75rem 1.5rem; background: var(--white); color: var(--gray-700); border: 2px solid var(--gray-300); border-radius: 50px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-globe"></i> Labo 4
+                    </button>
+                    <button class="equip-filter-btn" onclick="filterEquipmentByLab('lab5')" style="padding: 0.75rem 1.5rem; background: var(--white); color: var(--gray-700); border: 2px solid var(--gray-300); border-radius: 50px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-cube"></i> Labo 5
+                    </button>
+                    <button class="equip-filter-btn" onclick="filterEquipmentByLab('lab6')" style="padding: 0.75rem 1.5rem; background: var(--white); color: var(--gray-700); border: 2px solid var(--gray-300); border-radius: 50px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-bolt"></i> Labo 6
+                    </button>
+                </div>
+
+                <!-- Equipment Grid -->
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;" id="equipmentGrid">
+                    <!-- Lab 1 Equipment -->
+                    <div class="equipment-card" data-lab="lab1" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-atom" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 1</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">ICP-MS</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Analytik Jena PlasmaQuant MS</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Spectrométrie de masse à plasma inductif pour mesure d'éléments métalliques</p>
+                    </div>
+
+                    <div class="equipment-card" data-lab="lab1" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-vial" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 1</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Chromatographie Gazeuse</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Shimadzu Nexis GC 2030</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Séparation et quantification des composés volatils (pesticides, huiles essentielles)</p>
+                    </div>
+
+                    <div class="equipment-card" data-lab="lab1" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-flask" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 1</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Chromatographie Ionique</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Metrohm 930 Compact IC Flex</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Détermination d'anions et cations avec détection de conductivité</p>
+                    </div>
+
+                    <!-- Lab 2 Equipment -->
+                    <div class="equipment-card" data-lab="lab2" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: var(--gradient-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-microscope" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 2</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">HPLC-MS</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Thermo Scientific Dionex Ultimate 3000</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Chromatographie liquide haute performance pour composés organiques complexes</p>
+                    </div>
+
+                    <div class="equipment-card" data-lab="lab2" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: var(--gradient-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-wave-square" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 2</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">UV-Vis</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Agilent Cary 60</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Spectrophotométrie pour quantification de composés organiques</p>
+                    </div>
+
+                    <div class="equipment-card" data-lab="lab2" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: var(--gradient-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-chart-line" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 2</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">FTIR</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Thermo Scientific Nicolet iS5</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Spectroscopie infrarouge pour identification moléculaire non destructive</p>
+                    </div>
+
+                    <!-- Lab 3 Equipment -->
+                    <div class="equipment-card" data-lab="lab3" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: var(--gradient-accent); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-dna" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 3</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Seahorse XFe24</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Agilent</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Analyse du métabolisme cellulaire en temps réel (respiration, glycolyse)</p>
+                    </div>
+
+                    <div class="equipment-card" data-lab="lab3" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: var(--gradient-accent); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-th" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 3</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Lecteur de Plaques</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">BioTek Agilent</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Mesures multimodales (absorbance, fluorescence, luminescence)</p>
+                    </div>
+
+                    <div class="equipment-card" data-lab="lab3" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: var(--gradient-accent); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-snowflake" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 3</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Congélateur -80°C</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">KW</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Conservation longue durée d'ADN, protéines et cellules</p>
+                    </div>
+
+                    <!-- Lab 4 Equipment -->
+                    <div class="equipment-card" data-lab="lab4" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: var(--gradient-teal); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-water" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 4</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Analyseur Isotopique</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Picarro L2130-i</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Mesure des isotopes de l'eau (oxygène-18, deutérium)</p>
+                    </div>
+
+                    <div class="equipment-card" data-lab="lab4" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: var(--gradient-teal); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-circle" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 4</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Granulomètre Laser</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">SYNC</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Mesure de taille des particules par diffraction laser</p>
+                    </div>
+
+                    <div class="equipment-card" data-lab="lab4" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: var(--gradient-teal); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-radiation" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 4</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">XRF</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Rigaku NEX DE</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Fluorescence X pour composition élémentaire</p>
+                    </div>
+
+                    <!-- Lab 5 Equipment -->
+                    <div class="equipment-card" data-lab="lab5" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-cog" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 5</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Fraiseuse CNC</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Haas Mini Mill</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Usinage de précision ±0.01mm par enlèvement de matière</p>
+                    </div>
+
+                    <div class="equipment-card" data-lab="lab5" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-cube" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 5</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Imprimante 3D Fibres</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Markforged Mark Two</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Impression 3D avec renfort fibres continues (carbone, Kevlar)</p>
+                    </div>
+
+                    <div class="equipment-card" data-lab="lab5" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-camera" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 5</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Scanner 3D</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Shining 3D</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Numérisation haute résolution (0.05mm) pour rétro-ingénierie</p>
+                    </div>
+
+                    <!-- Lab 6 Equipment -->
+                    <div class="equipment-card" data-lab="lab6" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-tint" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 6</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">pH-mètre</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Adwa AD1000</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Mesure précise du pH dans les échantillons d'eau</p>
+                    </div>
+
+                    <div class="equipment-card" data-lab="lab6" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-fire" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 6</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Étuve Universelle</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Memmert</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Séchage, chauffage et stérilisation d'échantillons</p>
+                    </div>
+
+                    <div class="equipment-card" data-lab="lab6" style="background: var(--white); padding: 1.5rem; border-radius: 16px; box-shadow: var(--shadow-lg); transition: all 0.3s;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-bolt" style="font-size: 1.5rem; color: var(--white);"></i>
+                            </div>
+                            <span style="padding: 0.25rem 0.75rem; background: var(--gray-100); color: var(--gray-700); border-radius: 50px; font-size: 0.75rem; font-weight: 600; height: fit-content;">Labo 6</span>
+                        </div>
+                        <h4 style="font-size: 1.125rem; margin-bottom: 0.5rem;">Découpe Laser</h4>
+                        <p style="font-size: 0.875rem; color: var(--gray-500); font-style: italic; margin-bottom: 0.75rem;">Professionnel</p>
+                        <p style="color: var(--gray-700); font-size: 0.95rem; line-height: 1.6;">Coupe et gravure pour prototypes énergétiques</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Tab Content: Prestations -->
+    <div class="tab-content" id="prestations">
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Prestations analytiques</span>
+                    <h2 class="section-title">Nos Services d'Analyses Scientifiques</h2>
+                    <p class="section-description">
+                        Des prestations analytiques complètes couvrant tous les secteurs d'activité avec la plus haute précision
+                    </p>
+                </div>
+
+                <!-- Analyses des Contaminants -->
+                <h3 style="font-size: 1.75rem; font-weight: 700; margin: 3rem 0 2rem; text-align: center;">Analyses des Contaminants</h3>
+                
+                <table class="analysis-table">
+                    <thead>
+                        <tr>
+                            <th>Contaminant</th>
+                            <th>Détails Techniques</th>
+                            <th>Méthode</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="analysis-emoji">🌾</span> <strong>PESTICIDES Multi-résidus</strong></td>
+                            <td>500+ molécules détectables | LMR : 0,01 mg/kg (10 ppb)<br>
+                                Matrices : Fruits, Légumes, Céréales, Sols, Eaux<br>
+                                Familles : Organochlorés, Organophosphorés, Carbamates, Pyréthrinoïdes, Néonicotinoïdes</td>
+                            <td>QuEChERS<br>GC-MS/MS</td>
+                        </tr>
+                        <tr>
+                            <td><span class="analysis-emoji">⚗️</span> <strong>MÉTAUX LOURDS et Éléments traces</strong></td>
+                            <td>26 éléments | Pb, Cd, Hg, As, Cr total/hexavalent, Ni, Sb<br>
+                                Fe, Cu, Zn, Ca, Mg, Se, Mn<br>
+                                Détection : jusqu'à 0,01 ppb</td>
+                            <td>ICP-MS</td>
+                        </tr>
+                        <tr>
+                            <td><span class="analysis-emoji">🍄</span> <strong>MYCOTOXINES</strong></td>
+                            <td>Aflatoxines (B1, B2, G1, G2, M1) | Ochratoxine A<br>
+                                Déoxynivalénol (DON) | Zéaralénone | Fumonisines (FB1, FB2)<br>
+                                Patuline, T-2, HT-2 | Matrices : Céréales, Fruits secs, Épices, Café, Lait</td>
+                            <td>HPLC-FLD<br>LC-MS/MS</td>
+                        </tr>
+                        <tr>
+                            <td><span class="analysis-emoji">⚗️</span> <strong>CONTAMINANTS DE PROCESS</strong></td>
+                            <td>Nitrates/Nitrites | Sulfites | HAP (4 HAP, 16 HAP)<br>
+                                Acrylamide | 3-MCPD, Glycidol (esters)<br>
+                                Dioxines et PCB | Bisphénol A (BPA)</td>
+                            <td>GC-MS/MS<br>HPLC-FLD</td>
+                        </tr>
+                        <tr>
+                            <td><span class="analysis-emoji">🥜</span> <strong>ALLERGÈNES</strong></td>
+                            <td>14 allergènes majeurs réglementaires (UE) | Gluten (quantification)<br>
+                                Protéines de lait | Œuf, Soja, Moutarde | Fruits à coque<br>
+                                Crustacés, Poissons, Mollusques | Céleri, Sésame, Lupin, Sulfites | Seuil : 1-10 ppm</td>
+                            <td>ELISA<br>PCR</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Prestations par Secteur -->
+                <h3 style="font-size: 1.75rem; font-weight: 700; margin: 4rem 0 2rem; text-align: center;">Analyses Spécifiques par Secteur</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem;">
+                    <div style="background: var(--white); padding: 2rem; border-radius: 16px; box-shadow: var(--shadow-lg); border-left: 4px solid var(--secondary);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div style="width: 60px; height: 60px; background: var(--gradient-secondary); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-apple-alt" style="font-size: 2rem; color: var(--white);"></i>
+                            </div>
+                            <h4 style="font-size: 1.5rem; color: var(--secondary);">Agriculture et alimentation </h4>
+                        </div>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--secondary);"></i>
+                                <span>Pesticides multi-résidus</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--secondary);"></i>
+                                <span>Métaux lourds</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--secondary);"></i>
+                                <span>Mycotoxines</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--secondary);"></i>
+                                <span>Allergènes</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--secondary);"></i>
+                                <span>Contaminants de process</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div style="background: var(--white); padding: 2rem; border-radius: 16px; box-shadow: var(--shadow-lg); border-left: 4px solid var(--accent);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div style="width: 60px; height: 60px; background: var(--gradient-accent); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-leaf" style="font-size: 2rem; color: var(--white);"></i>
+                            </div>
+                            <h4 style="font-size: 1.5rem; color: var(--accent);">Environnement</h4>
+                        </div>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--accent);"></i>
+                                <span>Qualité de l'eau</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--accent);"></i>
+                                <span>Analyses des sols</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--accent);"></i>
+                                <span>Isotopes stables</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--accent);"></i>
+                                <span>Granulométrie</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--accent);"></i>
+                                <span>DBO/DCO</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div style="background: var(--white); padding: 2rem; border-radius: 16px; box-shadow: var(--shadow-lg); border-left: 4px solid var(--primary);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                            <div style="width: 60px; height: 60px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-heartbeat" style="font-size: 2rem; color: var(--white);"></i>
+                            </div>
+                            <h4 style="font-size: 1.5rem; color: var(--primary);">Santé</h4>
+                        </div>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                                <span>Métabolisme cellulaire</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                                <span>Formulation pharma</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                                <span>Nutraceutiques</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                                <span>Biocompatibilité</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-check-circle" style="color: var(--primary);"></i>
+                                <span>Études toxicologiques</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Tab Content: Accréditations -->
+    <div class="tab-content" id="accreditations">
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-badge">Reconnaissance internationale</span>
+                    <h2 class="section-title">Nos Accréditations et Certifications</h2>
+                    <p class="section-description">
+                        CISM R&D est accrédité selon les normes internationales les plus strictes, garantissant la fiabilité et la traçabilité de tous nos résultats d'analyses
+                    </p>
+                </div>
+
+                <!-- Texte Persuasif -->
+                <div style="background: linear-gradient(135deg, rgba(30,77,139,0.05), rgba(112,173,71,0.05)); padding: 3rem; border-radius: 20px; margin-bottom: 4rem; border-left: 5px solid var(--primary);">
+                    <h3 style="font-size: 2rem; font-weight: 800; color: var(--primary); margin-bottom: 1.5rem;">
+                        <i class="fas fa-shield-alt"></i> Excellence et Conformité au Service de Votre Confiance
+                    </h3>
+                    <p style="font-size: 1.125rem; line-height: 1.8; color: var(--gray-700); margin-bottom: 1.5rem;">
+                        Chez <strong>CISM R&D</strong>, la qualité n'est pas un objectif, c'est une garantie. Nos accréditations et certifications représentent bien plus que des documents : elles sont le reflet de notre engagement quotidien envers l'excellence scientifique et la satisfaction de nos clients.
+                    </p>
+                    <p style="font-size: 1.125rem; line-height: 1.8; color: var(--gray-700); margin-bottom: 1.5rem;">
+                        Grâce à notre <strong>accréditation ISO/IEC 17025:2017</strong>, reconnue internationalement, vos résultats d'analyses sont acceptés dans plus de 100 pays sans nécessiter de tests supplémentaires. Cette reconnaissance vous fait gagner du temps, réduit vos coûts et facilite vos démarches d'exportation.
+                    </p>
+                    <p style="font-size: 1.125rem; line-height: 1.8; color: var(--gray-700);">
+                        Choisir CISM R&D, c'est choisir la <strong>tranquillité d'esprit</strong>, la <strong>traçabilité complète</strong> et la <strong>fiabilité scientifique</strong> pour tous vos projets.
+                    </p>
+                </div>
+
+                <!-- Certifications Grid -->
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 4rem;">
+                    <div style="background: var(--white); padding: 2rem; border-radius: 16px; box-shadow: var(--shadow-lg); border: 1px solid var(--gray-200); transition: all 0.3s;">
+                        <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div style="width: 80px; height: 80px; background: var(--gradient-accent); border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fas fa-certificate" style="font-size: 2.5rem; color: var(--white);"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size: 1.5rem; color: var(--primary); margin-bottom: 0.5rem;">✅ ISO/IEC 17025:2017</h3>
+                                <p style="font-weight: 600; color: var(--gray-700);">Compétence des laboratoires d'essais</p>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200);">
+                                <span style="font-weight: 600; min-width: 140px;">Accréditation :</span>
+                                <span>N° XXXXX</span>
+                            </div>
+                            <div style="display: flex; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200);">
+                                <span style="font-weight: 600; min-width: 140px;">Portée :</span>
+                                <span>250+ paramètres accrédités</span>
+                            </div>
+                            <div style="display: flex; padding: 0.75rem 0;">
+                                <span style="font-weight: 600; min-width: 140px;">Reconnaissance :</span>
+                                <span>Internationale (ILAC-MRA)</span>
+                            </div>
+                        </div>
+                        <p style="padding: 1rem; background: #f0f9ff; border-radius: 8px; color: var(--gray-700); line-height: 1.6;">
+                            Reconnaissance internationale de notre compétence technique dans les domaines physico-chimiques, biologiques et environnementaux
+                        </p>
+                        <div style="margin-top: 1rem; display: flex; gap: 0.75rem;">
+                            <button style="padding: 0.5rem 1rem; background: var(--gradient-primary); color: var(--white); border-radius: 50px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-download"></i> Télécharger PDF
+                            </button>
+                            <button style="padding: 0.5rem 1rem; background: var(--white); color: var(--primary); border: 2px solid var(--primary); border-radius: 50px; font-weight: 600; cursor: pointer;">
+                                Voir la portée
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--white); padding: 2rem; border-radius: 16px; box-shadow: var(--shadow-lg); border: 1px solid var(--gray-200); transition: all 0.3s;">
+                        <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div style="width: 80px; height: 80px; background: var(--gradient-accent); border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fas fa-award" style="font-size: 2.5rem; color: var(--white);"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size: 1.5rem; color: var(--primary); margin-bottom: 0.5rem;">✅ ISO 9001:2015</h3>
+                                <p style="font-weight: 600; color: var(--gray-700);">Management de la Qualité</p>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200);">
+                                <span style="font-weight: 600; min-width: 140px;">Certification :</span>
+                                <span>Système documenté</span>
+                            </div>
+                            <div style="display: flex; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200);">
+                                <span style="font-weight: 600; min-width: 140px;">Application :</span>
+                                <span>Tous nos processus</span>
+                            </div>
+                            <div style="display: flex; padding: 0.75rem 0;">
+                                <span style="font-weight: 600; min-width: 140px;">Audits :</span>
+                                <span>Réguliers (internes et externes)</span>
+                            </div>
+                        </div>
+                        <p style="padding: 1rem; background: #f0f9ff; border-radius: 8px; color: var(--gray-700); line-height: 1.6;">
+                            Amélioration continue de nos processus avec des revues régulières et des actions correctives systématiques
+                        </p>
+                        <div style="margin-top: 1rem;">
+                            <button style="padding: 0.5rem 1rem; background: var(--gradient-primary); color: var(--white); border-radius: 50px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-download"></i> Télécharger PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--white); padding: 2rem; border-radius: 16px; box-shadow: var(--shadow-lg); border: 1px solid var(--gray-200); transition: all 0.3s;">
+                        <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div style="width: 80px; height: 80px; background: var(--gradient-accent); border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fas fa-flask" style="font-size: 2.5rem; color: var(--white);"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size: 1.5rem; color: var(--primary); margin-bottom: 0.5rem;">✅ BPL</h3>
+                                <p style="font-weight: 600; color: var(--gray-700);">Bonnes Pratiques de Laboratoire</p>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200);">
+                                <span style="font-weight: 600; min-width: 140px;">Conformité :</span>
+                                <span>Directives OCDE</span>
+                            </div>
+                            <div style="display: flex; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200);">
+                                <span style="font-weight: 600; min-width: 140px;">Application :</span>
+                                <span>Études de sécurité</span>
+                            </div>
+                            <div style="display: flex; padding: 0.75rem 0;">
+                                <span style="font-weight: 600; min-width: 140px;">Garantie :</span>
+                                <span>Intégrité des données</span>
+                            </div>
+                        </div>
+                        <p style="padding: 1rem; background: #f0f9ff; border-radius: 8px; color: var(--gray-700); line-height: 1.6;">
+                            Conformité stricte aux bonnes pratiques de laboratoire pour garantir la qualité et l'intégrité de toutes nos données
+                        </p>
+                        <div style="margin-top: 1rem;">
+                            <button style="padding: 0.5rem 1rem; background: var(--gradient-primary); color: var(--white); border-radius: 50px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="fas fa-download"></i> Télécharger PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--white); padding: 2rem; border-radius: 16px; box-shadow: var(--shadow-lg); border: 1px solid var(--gray-200); transition: all 0.3s;">
+                        <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem;">
+                            <div style="width: 80px; height: 80px; background: var(--gradient-accent); border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fas fa-globe" style="font-size: 2.5rem; color: var(--white);"></i>
+                            </div>
+                            <div>
+                                <h3 style="font-size: 1.5rem; color: var(--primary); margin-bottom: 0.5rem;">🌍 ILAC-MRA</h3>
+                                <p style="font-weight: 600; color: var(--gray-700);">Reconnaissance Internationale</p>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200);">
+                                <span style="font-weight: 600; min-width: 140px;">Statut :</span>
+                                <span>Signataire ILAC-MRA</span>
+                            </div>
+                            <div style="display: flex; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-200);">
+                                <span style="font-weight: 600; min-width: 140px;">Portée :</span>
+                                <span>Mondiale (100+ pays)</span>
+                            </div>
+                            <div style="display: flex; padding: 0.75rem 0;">
+                                <span style="font-weight: 600; min-width: 140px;">Avantage :</span>
+                                <span>Pas de re-tests nécessaires</span>
+                            </div>
+                        </div>
+                        <p style="padding: 1rem; background: #f0f9ff; border-radius: 8px; color: var(--gray-700); line-height: 1.6;">
+                            Acceptation internationale de nos résultats dans plus de 100 pays sans nécessiter de re-tests
+                        </p>
+                        <div style="margin-top: 1rem;">
+                            <button style="padding: 0.5rem 1rem; background: var(--gradient-primary); color: var(--white); border-radius: 50px; font-weight: 600; cursor: pointer;">
+                                Plus d'informations
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agréments Ministériels -->
+                <h3 style="font-size: 1.75rem; font-weight: 700; margin: 3rem 0 2rem; text-align: center;">Agréments Ministériels</h3>
+                <table style="width: 100%; border-collapse: collapse; background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md); margin-bottom: 3rem;">
+                    <thead style="background: var(--gradient-accent); color: var(--white);">
+                        <tr>
+                            <th style="padding: 1.5rem; text-align: left; font-weight: 600;">Ministère</th>
+                            <th style="padding: 1.5rem; text-align: left; font-weight: 600;">N° Agrément</th>
+                            <th style="padding: 1.5rem; text-align: left; font-weight: 600;">Domaine</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--gray-200);">
+                            <td style="padding: 1.5rem;">Ministère de la Santé</td>
+                            <td style="padding: 1.5rem;"><strong>N° XXXX</strong></td>
+                            <td style="padding: 1.5rem;">Analyses alimentaires et pharmaceutiques</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--gray-200);">
+                            <td style="padding: 1.5rem;">Ministère de l'Environnement</td>
+                            <td style="padding: 1.5rem;"><strong>N° XXXX</strong></td>
+                            <td style="padding: 1.5rem;">Analyses environnementales</td>
+                        </tr>
+                        <!--tr>
+                            <td style="padding: 1.5rem;">Ministère de l'Agriculture</td>
+                            <td style="padding: 1.5rem;"><strong>N° XXXX</strong></td>
+                            <td style="padding: 1.5rem;">Analyses agroalimentaires</td>
+                        </tr-->
+                    </tbody>
+                </table>
+
+                <!-- CTA Final -->
+                <div style="background: var(--gradient-primary); padding: 3rem; border-radius: 20px; text-align: center; color: var(--white);">
+                    <h3 style="font-size: 2rem; font-weight: 800; margin-bottom: 1rem;">Vous Méritez l'Excellence !</h3>
+                    <p style="font-size: 1.125rem; margin-bottom: 2rem; opacity: 0.95;">
+                        Faites confiance à un laboratoire accrédité pour vos analyses scientifiques
+                    </p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <button style="padding: 1rem 2rem; background: var(--white); color: var(--primary); border-radius: 50px; font-weight: 600; font-size: 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-file-alt"></i> Demander un Devis
+                        </button>
+                        <button style="padding: 1rem 2rem; background: transparent; color: var(--white); border: 2px solid var(--white); border-radius: 50px; font-weight: 600; font-size: 1rem; cursor: pointer;">
+                            Nous Contacter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- CTA Final -->
+                <div style="background: var(--gradient-primary); padding: 3rem; border-radius: 20px; text-align: center; color: var(--white);">
+                    <h3 style="font-size: 2rem; font-weight: 800; margin-bottom: 1rem;">Vous Méritez l'Excellence !</h3>
+                    <p style="font-size: 1.125rem; margin-bottom: 2rem; opacity: 0.95;">
+                        Faites confiance à un laboratoire accrédité pour vos analyses scientifiques
+                    </p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <button style="padding: 1rem 2rem; background: var(--white); color: var(--primary); border-radius: 50px; font-weight: 600; font-size: 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-file-alt"></i> Demander un Devis
+                        </button>
+                        <button style="padding: 1rem 2rem; background: transparent; color: var(--white); border: 2px solid var(--white); border-radius: 50px; font-weight: 600; font-size: 1rem; cursor: pointer;">
+                            Nous Contacter
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+    <!-- Partners Section -->
+    <section class="partners-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Nos partenaires</span>
+                <h2 class="section-title">Ils Nous Font Confiance</h2>
+            </div>
+
+            <div class="partners-carousel">
+                <div class="partners-track">
+                    <!-- Duplicate for infinite scroll -->
+                    <div class="partner-logo">
+                        <img src="images/2.jpg" alt="Partner 1">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="images/2.jpg" alt="Partner 2">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="images/2.jpg" alt="Partner 3">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="images/2.jpg" alt="Partner 4">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="images/2.jpg" alt="Partner 5">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="images/2.jpg" alt="Partner 6">
+                    </div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="partner-logo">
+                        <img src="images/2.jpg" alt="Partner 1">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="images/2.jpg" alt="Partner 2">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="images/2.jpg" alt="Partner 3">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="images/2.jpg" alt="Partner 4">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="images/2.jpg" alt="Partner 5">
+                    </div>
+                    <div class="partner-logo">
+                        <img src="images/2.jpg" alt="Partner 6">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <div class="logo" style="margin-bottom: 1rem;">
+                            <span class="logo-text">CISM</span>
+                            <span class="logo-subtext">R&D</span>
+                        </div>
+                        <p class="footer-description">
+                            Plateforme de recherche et développement scientifique dédiée à l'innovation technologique.
+                        </p>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h3>Laboratoires</h3>
+                        <ul class="footer-links">
+                            <li><a href="#lab1">Entités Naturelles</a></li>
+                            <li><a href="#lab2">Analyse Résidus</a></li>
+                            <li><a href="#lab3">Biotechnologie</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h3>Services</h3>
+                        <ul class="footer-links">
+                            <li><a href="#analyses">Analyses Scientifiques</a></li>
+                            <li><a href="#prototypage">Prototypage</a></li>
+                            <li><a href="#conseil">Expertise & Conseil</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h3>Contact</h3>
+                        <ul class="footer-links">
+                            <li>Casablanca, Maroc</li>
+                            <li>+212 (0)X XX XX XX XX</li>
+                            <li><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3c5f5352485d5f487c5f554f5112515d">[email&#160;protected]</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div-->
+
+         <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <div class="footer-logo">
+                            <span class="logo-text">CISM</span>
+                            <span class="logo-subtext">R&D</span>
+                        </div>
+                        <p class="footer-description">
+                            Plateforme de recherche et développement scientifique dédiée à l'innovation technologique.
+                        </p>
+                        <div class="social-links">
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h3 class="footer-title">Liens Rapides</h3>
+                        <ul class="footer-links">
+                            <li><a href="#hero">Accueil</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#laboratoires">Laboratoires</a></li>
+                            <li><a href="#secteurs">Secteurs</a></li>
+                            <li><a href="#qualite">Qualité</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h3 class="footer-title">Nos Services</h3>
+                        <ul class="footer-links">
+                            <li><a href="#analyses">Analyses Scientifiques</a></li>
+                            <li><a href="#prototypage">Prototypage</a></li>
+                            <li><a href="#controle">Contrôle Qualité</a></li>
+                            <li><a href="#conseil">Expertise & Conseil</a></li>
+                            <li><a href="#formation">Formation</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h3 class="footer-title">Contact</h3>
+                        <ul class="footer-contact">
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Agadir, Maroc</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone"></i>
+                                <span>+212 (0)X XX XX XX XX</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <span>contact@cism.ma</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-clock"></i>
+                                <span>Lun - Ven: 8h00 - 17h00</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        <p>&copy; 2026 CISM R&D - Tous droits réservés</p>
+                    </div>
+                    <div class="footer-legal">
+                        <a href="#">Mentions légales</a>
+                        <span>|</span>
+                        <a href="#">Politique de confidentialité</a>
+                        <span>|</span>
+                        <a href="#">CGV</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 CISM R&D - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // ========================================
+        // TAB NAVIGATION
+        // ========================================
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.closest('.tab-button').classList.add('active');
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ========================================
+        // EQUIPMENT FILTER BY LAB
+        // ========================================
+        function filterEquipmentByLab(labId) {
+            const equipmentCards = document.querySelectorAll('.equipment-card');
+            const filterButtons = document.querySelectorAll('.equip-filter-btn');
+            
+            // Update button states
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.style.background = 'var(--white)';
+                btn.style.color = 'var(--gray-700)';
+                btn.style.borderColor = 'var(--gray-300)';
+            });
+            
+            event.target.classList.add('active');
+            event.target.style.background = 'var(--gradient-primary)';
+            event.target.style.color = 'var(--white)';
+            event.target.style.borderColor = 'transparent';
+            
+            // Filter equipment cards
+            equipmentCards.forEach(card => {
+                if (labId === 'all') {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeIn 0.5s ease';
+                } else {
+                    if (card.getAttribute('data-lab') === labId) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeIn 0.5s ease';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // ========================================
+        // LAB EXPAND/COLLAPSE
+        // ========================================
+        function toggleLabDetails(button) {
+            const labCard = button.closest('.lab-card');
+            const labDetails = labCard.querySelector('.lab-details');
+            const icon = button.querySelector('i');
+            
+            button.classList.toggle('active');
+            labDetails.classList.toggle('active');
+        }
+
+        // ========================================
+        // LAB CATEGORY TABS
+        // ========================================
+        document.querySelectorAll('.lab-category-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const categoryId = tab.getAttribute('data-category');
+                const labCard = tab.closest('.lab-card');
+                
+                labCard.querySelectorAll('.lab-category-tab').forEach(t => t.classList.remove('active'));
+                labCard.querySelectorAll('.lab-category-content').forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                labCard.querySelector(`#${categoryId}`).classList.add('active');
+            });
+        });
+
+        // ========================================
+        // COUNTER ANIMATION
+        // ========================================
+        const animateCounter = (element, target, duration = 2000) => {
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        };
+
+        // Animate counters when visible
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-count'));
+                    if (!isNaN(target)) {
+                        animateCounter(entry.target, target);
+                    }
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-number[data-count]').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // ========================================
+        // SCROLL TO TOP
+        // ========================================
+        const scrollTop = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ========================================
+        // SMOOTH SCROLL
+        // ========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(href);
+                
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ========================================
+        // EQUIPMENT CARD HOVER EFFECTS
+        // ========================================
+        document.querySelectorAll('.equipment-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+                this.style.boxShadow = 'var(--shadow-xl)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'var(--shadow-lg)';
+            });
+        });
+
+        // ========================================
+        // CONSOLE MESSAGE
+        // ========================================
+        console.log('%c🔬 CISM R&D - Laboratoires', 'color: #1E4D8B; font-size: 20px; font-weight: bold;');
+        console.log('%c6 Laboratoires • 89 Équipements • ISO 17025 • 4 Onglets Actifs', 'color: #70AD47; font-size: 14px;');
+    </script>
+</body>
+</html>

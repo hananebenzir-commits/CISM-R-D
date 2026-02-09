@@ -1,0 +1,83 @@
+<!-- 
+    ALTERNATIVE HERO SECTION - Sans Vidéo
+    
+    Si vous n'avez pas de vidéo, remplacez la section .hero-video-wrapper 
+    dans index.html par cette version avec image de fond.
+-->
+
+<!-- Section Hero avec Image de Fond (au lieu de vidéo) -->
+<section class="hero" style="background-image: linear-gradient(135deg, 
+    rgba(30, 77, 139, 0.85) 0%, 
+    rgba(46, 116, 181, 0.75) 50%,
+    rgba(91, 155, 213, 0.65) 100%), 
+    url('images/hero/laboratory-background.jpg');">
+    
+    <div class="hero-content">
+        <div class="container">
+            <div class="hero-text">
+                <span class="hero-subtitle" data-aos="fade-up">PLATEFORME CISM R&D</span>
+                <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
+                    Innovation Scientifique et Technologique<br>
+                    <span class="highlight">au Service de l'Excellence</span>
+                </h1>
+                <p class="hero-description" data-aos="fade-up" data-aos-delay="200">
+                    6 Laboratoires Spécialisés • 10 Secteurs d'Activité • 89 Équipements de Pointe
+                </p>
+                <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
+                    <a href="services.html" class="btn btn-primary">
+                        <i class="fas fa-microscope"></i>
+                        Découvrir nos Services
+                    </a>
+                    <a href="contact.html#devis" class="btn btn-secondary">
+                        <i class="fas fa-file-contract"></i>
+                        Demander un Devis
+                    </a>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CSS Additionnel à ajouter dans css/pages/home.css -->
+<style>
+/* Hero avec Image de Fond */
+.hero {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Animation de zoom léger sur l'image de fond */
+@keyframes slowZoom {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.1);
+    }
+}
+
+.hero {
+    animation: slowZoom 20s ease-in-out infinite alternate;
+}
+</style>
+
+<!-- 
+    INSTRUCTIONS :
+    
+    1. Télécharger une image de laboratoire de haute qualité
+    2. La renommer : laboratory-background.jpg
+    3. La placer dans : images/hero/
+    4. Remplacer la section hero dans index.html par celle ci-dessus
+    
+    Sources d'images gratuites :
+    - Unsplash.com (rechercher "laboratory", "science lab", "research")
+    - Pexels.com (même recherche)
+    - Pixabay.com
+    
+    Taille recommandée : 1920x1080px minimum
+-->

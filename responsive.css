@@ -1,0 +1,291 @@
+/* =========================================
+   RESPONSIVE STYLES - Mobile First
+   ========================================= */
+
+/* ========== EXTRA SMALL DEVICES (< 576px) ========== */
+
+@media (max-width: 575px) {
+    /* Typography */
+    h1 {
+        font-size: var(--font-size-3xl);
+    }
+    
+    h2 {
+        font-size: var(--font-size-2xl);
+    }
+    
+    h3 {
+        font-size: var(--font-size-xl);
+    }
+    
+    .section-title {
+        font-size: var(--font-size-2xl);
+    }
+    
+    /* Container */
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+    
+    /* Section Spacing */
+    .section-padding {
+        padding: var(--spacing-3xl) 0;
+    }
+    
+    /* Hero */
+    .hero {
+        height: 60vh;
+        min-height: 500px;
+    }
+    
+    .hero-title {
+        font-size: var(--font-size-3xl);
+    }
+    
+    .hero-description {
+        font-size: var(--font-size-base);
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+    
+    .hero-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Stats */
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .stat-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .stat-number {
+        font-size: var(--font-size-4xl);
+    }
+    
+    /* Services */
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Secteurs */
+    .secteurs-tabs {
+        flex-direction: column;
+    }
+    
+    .secteurs-tabs .tab {
+        min-width: 100%;
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: var(--spacing-md);
+    }
+    
+    .secteur-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .secteur-image {
+        order: -1;
+        margin-bottom: var(--spacing-xl);
+    }
+    
+    .secteur-panel {
+        padding: var(--spacing-xl);
+    }
+    
+    /* Laboratoires */
+    .laboratoires-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Features */
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Certifications */
+    .certifications-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* CTA */
+    .cta-title {
+        font-size: var(--font-size-2xl);
+    }
+    
+    .cta-description {
+        font-size: var(--font-size-base);
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+    }
+    
+    .cta-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ========== SMALL DEVICES (576px - 768px) ========== */
+
+@media (min-width: 576px) and (max-width: 767px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .secteur-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ========== MEDIUM DEVICES (768px - 991px) ========== */
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .hero-title {
+        font-size: var(--font-size-4xl);
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .secteur-info {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-2xl);
+    }
+    
+    .laboratoires-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .certifications-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ========== LARGE DEVICES (992px - 1199px) ========== */
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .container {
+        max-width: 960px;
+    }
+    
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .laboratoires-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ========== EXTRA LARGE DEVICES (≥ 1200px) ========== */
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+/* ========== XXL DEVICES (≥ 1400px) ========== */
+
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1320px;
+    }
+    
+    .hero-title {
+        font-size: var(--font-size-6xl);
+    }
+}
+
+/* ========== TABLET LANDSCAPE ========== */
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+    .hero {
+        height: auto;
+        min-height: 500px;
+        padding: var(--spacing-4xl) 0;
+    }
+}
+
+/* ========== UTILITIES FOR DIFFERENT BREAKPOINTS ========== */
+
+/* Hide on mobile */
+@media (max-width: 767px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+/* Hide on tablet */
+@media (min-width: 768px) and (max-width: 991px) {
+    .hide-tablet {
+        display: none !important;
+    }
+}
+
+/* Hide on desktop */
+@media (min-width: 992px) {
+    .hide-desktop {
+        display: none !important;
+    }
+}
+
+/* Show only on mobile */
+@media (min-width: 768px) {
+    .show-mobile-only {
+        display: none !important;
+    }
+}
+
+/* ========== PRINT STYLES ========== */
+
+@media print {
+    .header,
+    .footer,
+    .scroll-to-top,
+    .btn-cta,
+    .hero-buttons {
+        display: none !important;
+    }
+    
+    body {
+        font-size: 12pt;
+        color: #000;
+        background: #fff;
+    }
+    
+    .section-padding {
+        padding: 20pt 0;
+    }
+    
+    a {
+        color: #000;
+        text-decoration: underline;
+    }
+}
